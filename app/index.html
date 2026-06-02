@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Podsumowanie rozmow z klientem</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="eyebrow">Portfolio automatyzacji B2B</p>
+        <h1>AI, ktora zamienia rozmowe w gotowy follow-up i notatke do CRM</h1>
+        <p class="lede">Wklej transkrypt calla, a demo wyciagnie ustalenia, obiekcje, budzet, decyzje i nastepny krok bez recznego przepisywania notatek.</p>
+        <div class="hero-points">
+          <span>TL;DR po rozmowie</span>
+          <span>Notatka CRM</span>
+          <span>Mail follow-up</span>
+          <span>Lista action items</span>
+        </div>
+      </div>
+      <div class="hero-side card-inline">
+        <div>
+          <strong>Po callu</strong>
+          <span>gotowa notatka w 1 kliknieciu</span>
+        </div>
+        <div>
+          <strong>Efekt</strong>
+          <span>mniej chaosu, lepszy follow-up, szybsze decyzje</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabs card" aria-label="Sekcje demo">
+      <button class="tab is-active" data-panel="demo-panel" type="button">Demo</button>
+      <button class="tab" data-panel="how-panel" type="button">Jak działa</button>
+      <button class="tab" data-panel="contact-panel" type="button">Kontakt</button>
+    </section>
+
+    <section class="stats-row" aria-label="Najwazniejsze korzysci">
+      <article class="card stat-card">
+        <span>Krótki zapis</span>
+        <strong>Handlowiec dostaje podsumowanie zanim wróci do skrzynki.</strong>
+      </article>
+      <article class="card stat-card">
+        <span>Mniej pomyłek</span>
+        <strong>Budzet, termin i obiekcje nie znikaja po rozmowie.</strong>
+      </article>
+      <article class="card stat-card">
+        <span>Lepszy follow-up</span>
+        <strong>Mail i next step sa gotowe od razu po callu.</strong>
+      </article>
+    </section>
+
+    <section class="panel-group" id="demo-panel">
+      <div class="grid">
+        <aside class="card transcript-panel">
+          <div class="panel-head">
+            <h2>Przykladowe rozmowy</h2>
+            <p>Wybierz call albo wklej wlasny transkrypt.</p>
+          </div>
+          <div id="scenario-list" class="scenario-list"></div>
+        </aside>
+
+        <section class="card input-panel">
+          <div class="panel-head">
+            <h2>Transkrypt calla</h2>
+            <p>Demo analizuje tresc i tworzy gotowe podsumowanie.</p>
+          </div>
+
+          <form id="summary-form" class="form">
+            <label>
+              Tryb podsumowania
+              <select id="tone">
+                <option value="sales">Sprzedazowy</option>
+                <option value="crm">CRM / notatka</option>
+                <option value="short">Krotki TL;DR</option>
+              </select>
+            </label>
+            <label>
+              Tytul rozmowy
+              <input id="title" type="text" placeholder="Np. Wycena ogrodzenia panelowego" />
+            </label>
+            <label class="full">
+              Transkrypt
+              <textarea id="transcript" rows="14" placeholder="Wklej rozmowe z klientem..."></textarea>
+            </label>
+            <div class="actions full">
+              <button type="submit">Podsumuj rozmowe</button>
+              <button type="button" class="ghost" id="load-sample">Zaladuj inny call</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="card result-panel">
+          <div class="panel-head">
+            <div class="panel-title-row">
+              <h2>Wynik AI</h2>
+              <span class="status-badge" id="analysis-state">Gotowe</span>
+            </div>
+            <p>Podsumowanie, next step i draft follow-upu.</p>
+          </div>
+
+          <div class="result-stack">
+            <div class="result-box emphasis">
+              <div class="result-topline">
+                <span>Pewność</span>
+                <strong id="summary-confidence">-</strong>
+              </div>
+              <div class="confidence-track" aria-hidden="true"><div id="summary-bar" class="confidence-bar"></div></div>
+            </div>
+            <div class="result-box">
+              <span>Najwazniejsze ustalenia</span>
+              <p id="key-points">Wybierz rozmowe, aby zobaczyc podsumowanie.</p>
+            </div>
+            <div class="result-box">
+              <span>Obiekcje / ryzyka</span>
+              <p id="objections">-</p>
+            </div>
+            <div class="result-box">
+              <span>Nastepny krok</span>
+              <p id="next-step">-</p>
+            </div>
+            <div class="result-box wide">
+              <span>Notatka CRM</span>
+              <p id="crm-note">-</p>
+            </div>
+            <div class="result-box wide">
+              <span>Mail follow-up</span>
+              <p id="follow-up">-</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card info-panel" id="how-panel" hidden>
+      <div class="info-layout">
+        <div>
+          <p class="eyebrow">Jak działa</p>
+          <h2>Od transkryptu do gotowego follow-upu</h2>
+          <p class="lede small">To demo pokazuje, jak AI moze z rozmowy wyciagnac decyzje, obiekcje, budzet i nastepny krok, a potem zamienic to w notatke i maila.</p>
+        </div>
+        <div class="info-cards">
+          <article>
+            <strong>1. Wejscie</strong>
+            <p>Transkrypt calla, notatka ze spotkania lub wklejony tekst z meeting tool.</p>
+          </article>
+          <article>
+            <strong>2. Ekstrakcja</strong>
+            <p>System szuka ustalen, budzetu, terminu, obiekcji i kto ma zrobic next step.</p>
+          </article>
+          <article>
+            <strong>3. Synteza</strong>
+            <p>Na koniec tworzy TL;DR, note do CRM i gotowy mail follow-up.</p>
+          </article>
+          <article>
+            <strong>4. Zapis</strong>
+            <p>W realnym wdrozeniu wynik trafia do CRM, Slacka albo systemu taskow.</p>
+          </article>
+        </div>
+      </div>
+      <div class="use-cases">
+        <div class="use-case">
+          <span>Najlepsze dla</span>
+          <strong>sprzedazy B2B, agencji, serwisu i firm usługowych</strong>
+        </div>
+        <div class="use-case">
+          <span>Co sprzedaje ten demo</span>
+          <strong>mniej przepisywania, lepszy follow-up, porzadek po callach</strong>
+        </div>
+        <div class="use-case">
+          <span>Realny efekt</span>
+          <strong>handlowiec dostaje gotowy zestaw do wyslania od razu po rozmowie</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card contact-panel" id="contact-panel" hidden>
+      <div class="contact-layout">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2>Chcesz taki follow-up dla swojej firmy?</h2>
+          <p class="lede small">To miejsce jest gotowe pod Twoje dane kontaktowe, gdy bedziesz wrzucac demo do portfolio albo onepagera.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-link" href="mailto:twoj-email@domena.pl">twoj-email@domena.pl</a>
+          <a class="contact-link" href="tel:+48123123123">+48 123 123 123</a>
+          <a class="contact-link primary-link" href="https://cal.com/" target="_blank" rel="noreferrer">Umow demo</a>
+          <p class="contact-note">Podmien dane i masz gotowa sekcje kontaktowa pod sprzedaz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card footer-panel">
+      <div class="pipeline">
+        <div><strong>1.</strong> Wklejenie calla</div>
+        <div><strong>2.</strong> Wykrycie ustalen</div>
+        <div><strong>3.</strong> Notatka CRM i mail</div>
+        <div><strong>4.</strong> Zadanie follow-up</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="mock-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
